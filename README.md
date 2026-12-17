@@ -6,11 +6,13 @@ I build web apps in Arabic and English with React, TypeScript and Node.js. I use
 
 **June passed. The quarter missed.** June had 100 closed tickets. Excluding eight cancellations puts 85 of 92 on time, or **92.4%**. Across the quarter, 115 of 128 were on time. That’s **89.8%** against a 90% target.
 
-[Open June](https://swonyu.github.io/sla-review/) · [What would close the gap?](https://swonyu.github.io/sla-review/#quarter/2026-Q2) · [Find the missing ticket](https://swonyu.github.io/sla-review/verify.html#source)
+[Open June](https://swonyu.github.io/sla-review/) · [What would close the gap?](https://swonyu.github.io/sla-review/#quarter/2026-Q2) · [Investigate July](https://swonyu.github.io/sla-review/verify.html#incident)
 
 The demo uses synthetic data. In the local app, [React keeps your draft](https://github.com/swonyu/sla-review/blob/main/src/client/ReviewPanel.tsx#L98-L160) when [two reviewers save at once](https://github.com/swonyu/sla-review/blob/main/tests/server/app.test.ts#L109-L130). The Node.js service uses [GraphQL for reads](https://github.com/swonyu/sla-review/blob/main/src/server/api.ts#L108-L151), [REST for writes](https://github.com/swonyu/sla-review/blob/main/src/server/api.ts#L72-L102) and [PostgreSQL for the calculation](https://github.com/swonyu/sla-review/blob/main/src/server/quarters.ts).
 
-[![SLA Review compares the two rates and shows each of the 100 sample tickets. Select a ticket to inspect the timestamps.](docs/sla-review.png)](https://swonyu.github.io/sla-review/)
+[![June met the 90% target. The gauge shows 92.4% and the grid shows all 100 tickets with seven late and eight cancelled.](docs/sla-review.png)](https://swonyu.github.io/sla-review/)
+
+**July has a different problem.** One missing ticket turns 90.0% into 88.9%. [Compare the original files](https://swonyu.github.io/sla-review/verify.html#source) or [read the cutoff tests](https://github.com/swonyu/sla-review/blob/main/tests/server/incident.test.ts).
 
 [Try May’s deadline](https://swonyu.github.io/sla-review/#policy/2026-05) · [Test a one-millisecond change](https://swonyu.github.io/sla-review/verify.html) · [Rehearse a database restore](https://github.com/swonyu/sla-review#can-a-restore-lose-a-review)
 
