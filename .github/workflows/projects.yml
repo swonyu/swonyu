@@ -1,0 +1,122 @@
+name: Project checks
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Keep each revision in sync with the run guide and source links in README.md.
+jobs:
+  career-finder:
+    name: Career Finder · Two-tab edits
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: swonyu/career-finder
+          ref: b96ed80df164612a9a424daa8d534812b3dbb16a
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.15.1'
+          package-manager-cache: false
+      - working-directory: web
+        run: |
+          npm ci
+          node tests/phone-vault.mjs
+          node tests/phone-recovery-isolation.mjs
+
+  sahilo:
+    name: Sahilo · Movie and TV picks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: swonyu/sahilo
+          ref: a7b1b09e832d2b51564d2583a0e797aef38ea08e
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.15.1'
+          package-manager-cache: false
+      - run: |
+          node tools/movie-series.test.mjs
+          node tools/cinema.test.mjs
+          node gateway/community-popularity.test.mjs
+
+  noiee:
+    name: Noiee · Interrupted replies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: swonyu/noiee-mac
+          ref: e421e6bdbf6125f4795ad5a70c4a33277c071237
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.15.1'
+          package-manager-cache: false
+      - run: node --test tests/*.test.mjs
+
+  nulaya:
+    name: Nulaya · Delivered prices
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: swonyu/nulaya
+          ref: 325d3636802c0d1b94d0f8918b8f4e5606fd0eed
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.15.1'
+          package-manager-cache: false
+      - run: npm run test:core
+
+  sanad:
+    name: Sanad · Arabic policy search
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: swonyu/sanad-evidence-lab
+          ref: c482a9beb28d08edfc5c5399ebdedcc8c3472bbe
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p 'test_compare.py'
+
+  stocksage:
+    name: StockSage · Drawdown and recovery
+    runs-on: macos-26
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: swonyu/stocksage-research
+          ref: dac59272d6403f69f092774c0d495d1c299e31fe
+          persist-credentials: false
+      - run: tools/check-drawdown.sh
+
+  salehman-ai:
+    name: Salehman AI · Model endpoints
+    runs-on: macos-26
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: swonyu/salehman-ai-desktop
+          ref: e9347145a9e6a5401590bcc4620f01d705f9ad5a
+          persist-credentials: false
+      - run: tools/check-endpoints.sh
