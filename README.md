@@ -10,11 +10,11 @@ I build personal software projects that connect desktop and mobile interfaces wi
 
 | Project | What I’m building | Main technologies |
 | --- | --- | --- |
-| **[Noiee](https://github.com/swonyu/noiee)** | A native macOS workspace for local-AI chat, agent workflows and project coding. | AppKit, WebKit, Node.js, MCP |
-| **[StockSage](https://github.com/swonyu/StockSage)** | A macOS/iOS market-research workspace with watchlists, portfolio journaling and local-model explanations. Public source snapshot. | Swift, SwiftUI, WidgetKit |
-| **[Lumina](https://github.com/swonyu/Lumina)** | An iOS personal-coaching and wellness-journal prototype with demonstration data and optional AI integration. | SwiftUI, SwiftData |
-| **[Halal Analyzer](https://github.com/swonyu/HalalAnalyzer)** | An iPhone/iPad prototype for screening pasted ingredient lists with local keyword rules. | Swift, SwiftUI |
-| **[FordScope](https://github.com/swonyu/forscan)** | A simulator-first vehicle-diagnostics project with a CLI and local browser UI. Live-vehicle validation is pending. | Python, OBD-II, UDS |
+| **[Noiee](https://github.com/swonyu/noiee-mac)** | A macOS chat app for local models with project folders, streaming replies and offline history. | AppKit, WebKit, Node.js |
+| **[StockSage](https://github.com/swonyu/stocksage-research)** | A market research workspace with watchlists, paper trades and a portfolio journal. Verified on macOS. | Swift, SwiftUI, WidgetKit |
+| **[Lumina](https://github.com/swonyu/lumina-coach-ios)** | An iOS wellness journal with workout and meal logs, check-ins and a rule-based coach. Includes the earlier prototype. | SwiftUI, SwiftData |
+| **[Halal Analyzer](https://github.com/swonyu/halal-analyzer-ios)** | An iPhone and iPad prototype that flags ingredients for a closer look using local keyword rules. | Swift, SwiftUI |
+| **[FordScope](https://github.com/swonyu/fordscope-diagnostics)** | A vehicle diagnostics tool with a command line and a local browser dashboard. Tested with a CAN simulator. | Python, OBD-II, UDS |
 
 ## Engineering focus
 
