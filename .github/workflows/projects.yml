@@ -93,9 +93,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/sanad-evidence-lab
-          ref: 0ec04b734bccfccdbb8ba7eccd79025864ed887c
+          ref: 59501cca1c4095be38ac89c2e383d3f5fd1776a6
           persist-credentials: false
-      - run: python3 -m unittest discover -s tests -p 'test_compare.py'
+      - run: |
+          python3 -m unittest discover -s tests -p 'test_compare.py'
+          python3 -m unittest discover -s tests -p 'test_details.py'
 
   stocksage:
     name: StockSage · Drawdown and recovery
@@ -111,7 +113,7 @@ jobs:
 
   salehman-ai:
     name: Salehman AI · Model endpoints
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
