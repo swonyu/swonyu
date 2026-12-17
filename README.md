@@ -8,7 +8,7 @@ I build Arabic and English web apps with TypeScript, React and Node.js. I also w
 
 The demo runs in your browser with synthetic tickets. The local app uses React, TypeScript, Node.js, GraphQL, REST and PostgreSQL via PGlite.
 
-[Open the interactive demo](https://swonyu.github.io/sla-review/) · [Inspect the SQL](https://github.com/swonyu/sla-review/blob/main/src/server/database.ts#L23-L51) · [Test a 1 ms difference](https://swonyu.github.io/sla-review/verify.html)
+[Open the interactive demo](https://swonyu.github.io/sla-review/) · [Test May’s deadline](https://swonyu.github.io/sla-review/#policy/2026-05) · [Inspect the SQL](https://github.com/swonyu/sla-review/blob/main/src/server/database.ts#L23-L51) · [Test a 1 ms difference](https://swonyu.github.io/sla-review/verify.html)
 
 [![SLA Review compares the two rates and shows each of the 100 sample tickets. Select a ticket to inspect the timestamps.](docs/sla-review.png)](https://swonyu.github.io/sla-review/)
 
