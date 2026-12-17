@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/career-finder
-          ref: b96ed80df164612a9a424daa8d534812b3dbb16a
+          ref: 066e39e8073e01eae2d5f5f39f07ebc53bfb16e4
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/sahilo
-          ref: a7b1b09e832d2b51564d2583a0e797aef38ea08e
+          ref: 855534fbdc16a943f5bef435cea176191b8e55e7
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -61,7 +61,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/noiee-mac
-          ref: e421e6bdbf6125f4795ad5a70c4a33277c071237
+          ref: 3178fe367d13a017cd89ad507f8786495d103de8
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -77,7 +77,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/nulaya
-          ref: 325d3636802c0d1b94d0f8918b8f4e5606fd0eed
+          ref: e25acf4b5bb8cd7cae3f6291c712ebd16de555aa
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -93,19 +93,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/sanad-evidence-lab
-          ref: c482a9beb28d08edfc5c5399ebdedcc8c3472bbe
+          ref: 0ec04b734bccfccdbb8ba7eccd79025864ed887c
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -p 'test_compare.py'
 
   stocksage:
     name: StockSage · Drawdown and recovery
-    runs-on: macos-26
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/stocksage-research
-          ref: dac59272d6403f69f092774c0d495d1c299e31fe
+          ref: 5278cb91801fadf8aaff69a027a8f241c89d0dbf
           persist-credentials: false
       - run: tools/check-drawdown.sh
 
@@ -117,6 +117,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/salehman-ai-desktop
-          ref: e9347145a9e6a5401590bcc4620f01d705f9ad5a
+          ref: 9f6469f45eb4aa724b16f4f4cb5bb4fac13324d7
           persist-credentials: false
       - run: tools/check-endpoints.sh
