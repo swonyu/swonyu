@@ -8,7 +8,7 @@ I build Arabic and English web apps with TypeScript, React and Node.js. I also w
 
 The demo runs in your browser with synthetic tickets. The local app uses React, TypeScript, Node.js, GraphQL, REST and PostgreSQL via PGlite.
 
-[Open the interactive demo](https://swonyu.github.io/sla-review/) · [Test May’s deadline](https://swonyu.github.io/sla-review/#policy/2026-05) · [Inspect the SQL](https://github.com/swonyu/sla-review/blob/main/src/server/database.ts#L23-L51) · [Test a 1 ms difference](https://swonyu.github.io/sla-review/verify.html)
+[Open the interactive demo](https://swonyu.github.io/sla-review/) · [Find a missing ticket](https://swonyu.github.io/sla-review/verify.html#source) · [Test May’s deadline](https://swonyu.github.io/sla-review/#policy/2026-05) · [Inspect the SQL](https://github.com/swonyu/sla-review/blob/main/src/server/database.ts#L34-L62) · [Test a 1 ms difference](https://swonyu.github.io/sla-review/verify.html)
 
 [![SLA Review compares the two rates and shows each of the 100 sample tickets. Select a ticket to inspect the timestamps.](docs/sla-review.png)](https://swonyu.github.io/sla-review/)
 
@@ -17,7 +17,7 @@ The demo runs in your browser with synthetic tickets. The local app uses React, 
 | Project | What to try |
 | --- | --- |
 | [Career Finder](https://github.com/swonyu/career-finder) | A stale browser tab can’t overwrite a newer draft.<br>[Two-tab check](https://github.com/swonyu/career-finder/blob/main/web/README.md#what-if-two-tabs-save-the-same-draft) · [TypeScript source](https://github.com/swonyu/career-finder/blob/main/web/app/phone/vault.ts#L393-L428) |
-| [Sahilo](https://github.com/swonyu/sahilo) | Movie and TV picks count viewers. Three episodes watched by one person count once.<br>[Movie and TV check](https://github.com/swonyu/sahilo#check-movie-and-tv-picks) · [Node.js source](https://github.com/swonyu/sahilo/blob/main/gateway/community-popularity.mjs#L39-L65) |
+| [Sahilo](https://github.com/swonyu/sahilo) | Movie and TV picks count distinct viewers. Watching three episodes counts once.<br>[Movie and TV check](https://github.com/swonyu/sahilo#check-movie-and-tv-picks) · [Node.js source](https://github.com/swonyu/sahilo/blob/main/gateway/community-popularity.mjs#L39-L65) |
 | [Noiee](https://github.com/swonyu/noiee-mac) | Stopping a reply keeps the text so far. A failed stream isn’t replayed.<br>[Stream check](https://github.com/swonyu/noiee-mac#test-streaming-offline) · [Node.js source](https://github.com/swonyu/noiee-mac/blob/main/app/chat-runs.mjs#L771-L866) |
 | [Nulaya](https://github.com/swonyu/nulaya) | A missing delivery fee prevents a misleading price comparison.<br>[Price check](https://github.com/swonyu/nulaya#compare-two-offers) · [TypeScript source](https://github.com/swonyu/nulaya/blob/main/packages/core/index.ts#L459-L498) |
 | [Sanad](https://github.com/swonyu/sanad-evidence-lab) | Hybrid search finds the lost laptop policy for a question in colloquial Arabic.<br>[Retrieval check](https://github.com/swonyu/sanad-evidence-lab#reproduce-the-checks) · [Python source](https://github.com/swonyu/sanad-evidence-lab/blob/main/sanad/engine.py#L215-L221) |
