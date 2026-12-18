@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/sahilo
-          ref: bd84e1a43544b24f2b477631ff09e23b6ee379a6
+          ref: 5f8417a21be05e31a9fe5059633a7f551f2a3e81
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -93,7 +93,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/sanad-evidence-lab
-          ref: 3044d4b5ec290d3fe858633f61156ecd88439c27
+          ref: eceefb31942322b5e994d8899fba53bd5662a058
           persist-credentials: false
       - run: |
           python3 -m unittest discover -s tests -p 'test_compare.py'
@@ -101,6 +101,7 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_requirements.py'
           python3 -m unittest discover -s tests -p 'test_scenarios.py'
           python3 -m unittest discover -s tests -p 'test_policy_transfer.py'
+          python3 -m unittest discover -s tests -p 'test_observatory.py'
 
   stocksage:
     name: StockSage · Drawdown and recovery
