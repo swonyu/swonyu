@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/sahilo
-          ref: 855534fbdc16a943f5bef435cea176191b8e55e7
+          ref: 44ece8e6686f34cd287cd15ed7971402054e7c07
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -93,7 +93,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/sanad-evidence-lab
-          ref: 43a8c814479c0be8fe5a095a550e3a691c868e93
+          ref: 15890aadc9d6762bead35410da8077a9a8b203e4
           persist-credentials: false
       - run: |
           python3 -m unittest discover -s tests -p 'test_compare.py'
