@@ -6,9 +6,15 @@ I build Arabic and English apps with React, TypeScript, Node.js and Swift.
 
 **Could a team cut its deadline from 60 to 55 minutes and still meet a 90% target?** In this example, the team hits **90.2%** if the new limit applies only to tickets opened from June 16. Apply it to every ticket closed in June and the result drops to **87.0%**.
 
-[**Change the deadline**](https://swonyu.github.io/sla-review/#policy/2026-06/90/55/exclude/2026-06-16) · [Run the check](https://github.com/swonyu/sla-review/blob/2bf6ce8eac8b424066d59655d0d49fe27c8c5b3d/README.md#a-shorter-deadline-halfway-through-the-month) · [Client handover in English and Arabic](https://github.com/swonyu/swonyu/blob/main/Client-Handover.md) · [Test results](https://github.com/swonyu/sla-review/actions/workflows/verify.yml)
+[**Change the deadline**](https://swonyu.github.io/sla-review/#policy/2026-06/90/55/exclude/2026-06-16) · [Open the 27-project portfolio (PDF)](https://github.com/swonyu/swonyu/blob/main/docs/Saleh-Alayed-Portfolio.pdf) · [Browse projects by example](https://github.com/swonyu/swonyu/blob/main/PROJECTS.md)
 
 Try **54 minutes**. One more ticket misses the deadline and the rate falls to **89.1%**. You can inspect the changed tickets and download the proposal in Arabic and English. The [original June report](https://swonyu.github.io/sla-review/) stays at 92.4% after excluding eight cancellations. No sign-in required.
+
+[Run the check](https://github.com/swonyu/sla-review/blob/fe93446a81e83ba59120bf1213370319dfe86a07/README.md#a-shorter-deadline-halfway-through-the-month) · [Client handover in English and Arabic](https://github.com/swonyu/swonyu/blob/main/Client-Handover.md) · [Test results](https://github.com/swonyu/sla-review/actions/workflows/verify.yml)
+
+[Which assignment survived the restart?](https://github.com/swonyu/sla-review/blob/fe93446a81e83ba59120bf1213370319dfe86a07/docs/service.md) Eight edits competed for one revision. The local service kept one assignment and rejected a stale edit after restarting.
+
+**Standalone public editions** · [Salehman AI for Mac](https://github.com/swonyu/salehman-ai-desktop) · [StockSage Research](https://github.com/swonyu/stocksage-research) · [Noiee for Mac](https://github.com/swonyu/noiee-mac)
 
 [![June met the 90% target. The gauge shows 92.4% and the grid shows all 100 tickets with seven late and eight cancelled.](docs/sla-review.png)](https://swonyu.github.io/sla-review/)
 
@@ -18,7 +24,7 @@ Try **54 minutes**. One more ticket misses the deadline and the rate falls to **
 
 ## How SLA Review handles deadlines and missing tickets
 
-[React compares the two rules](https://github.com/swonyu/sla-review/blob/2bf6ce8eac8b424066d59655d0d49fe27c8c5b3d/src/client/PolicyResult.tsx) · [Local Node service runs the PostgreSQL calculation](https://github.com/swonyu/sla-review/blob/2bf6ce8eac8b424066d59655d0d49fe27c8c5b3d/src/server/proposal.ts) · [The browser checks the response](https://github.com/swonyu/sla-review/blob/2bf6ce8eac8b424066d59655d0d49fe27c8c5b3d/src/client/api.ts#L108-L130) · [Two outcomes change while the total stays the same](https://github.com/swonyu/sla-review/blob/2bf6ce8eac8b424066d59655d0d49fe27c8c5b3d/tests/server/proposal.test.ts)
+[React compares the two rules](https://github.com/swonyu/sla-review/blob/fe93446a81e83ba59120bf1213370319dfe86a07/src/client/PolicyResult.tsx) · [Local Node service runs the PostgreSQL calculation](https://github.com/swonyu/sla-review/blob/fe93446a81e83ba59120bf1213370319dfe86a07/src/server/proposal.ts) · [The browser checks the response](https://github.com/swonyu/sla-review/blob/fe93446a81e83ba59120bf1213370319dfe86a07/src/client/api.ts#L108-L130) · [Two outcomes change while the total stays the same](https://github.com/swonyu/sla-review/blob/fe93446a81e83ba59120bf1213370319dfe86a07/tests/server/proposal.test.ts)
 
 [Investigate July’s missing ticket](https://swonyu.github.io/sla-review/verify.html#incident). A one-ticket difference turns 88.9% into 90.0%. Restoring the row count alone can still leave the wrong ticket in the report.
 
@@ -39,7 +45,7 @@ When [two reviewers save the same revision](https://github.com/swonyu/sla-review
 
 [Follow 11 tickets from MongoDB to PostgreSQL](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/integrations/mongodb/README.md) · [90,000 rows, one missing ticket](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/integrations/postgresql/README.md#can-90000-rows-hide-a-missing-ticket)
 
-Sharing monthly totals cut the median GraphQL read from **200.4 ms to 44.6 ms** in an [in-process benchmark](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/docs/performance.md#check-the-evidence) with 120,148 synthetic tickets.
+I reused monthly totals across fields, grouped tickets by local month before formatting dates and indexed closing times. In an [in-process benchmark](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/docs/performance.md#check-the-evidence) with 120,148 synthetic tickets, median GraphQL read time fell from **200.4 ms to 44.6 ms**.
 
 [Reproduce the benchmark](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/docs/performance.md#run-a-fresh-comparison) · [Measure saves](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/docs/review-writes.md#reproduce) · [Rehearse a restore](https://github.com/swonyu/sla-review#can-a-restore-lose-a-review)
 
@@ -51,7 +57,7 @@ Sharing monthly totals cut the median GraphQL read from **200.4 ms to 44.6 ms** 
 
 | Project | What to try |
 | --- | --- |
-| [Career Finder](https://github.com/swonyu/career-finder) | Edits in two tabs merge unless both change the same field. Then you choose.<br>[Two-tab check](https://github.com/swonyu/career-finder/blob/46d06ad0bdc87ff838d6dda422993cec9b94d054/web/README.md#what-if-two-tabs-save-the-same-draft) · [Revision check in TypeScript](https://github.com/swonyu/career-finder/blob/46d06ad0bdc87ff838d6dda422993cec9b94d054/web/app/phone/vault.ts#L398-L435) |
+| [Career Finder](https://github.com/swonyu/career-finder) | Check the profile edits saved in the other tab before merging changes to different fields. If both tabs set different values for the same field, choose which one to keep.<br>[Two-tab check](https://github.com/swonyu/career-finder/blob/46d06ad0bdc87ff838d6dda422993cec9b94d054/web/README.md#what-if-two-tabs-save-the-same-draft) · [Revision check in TypeScript](https://github.com/swonyu/career-finder/blob/46d06ad0bdc87ff838d6dda422993cec9b94d054/web/app/phone/vault.ts#L398-L435) |
 | [Sahilo](https://github.com/swonyu/sahilo) | Three episodes on one account count once. A series needs qualifying views from at least three opted-in accounts in 30 days.<br>[Movie and TV check](https://github.com/swonyu/sahilo/blob/5f8417a21be05e31a9fe5059633a7f551f2a3e81/README.md#check-movie-and-tv-picks) · [Ranking in Node.js](https://github.com/swonyu/sahilo/blob/5f8417a21be05e31a9fe5059633a7f551f2a3e81/gateway/community-popularity.mjs#L2-L73) |
 | [Noiee](https://github.com/swonyu/noiee-mac) | Stop a reply and keep the text so far. If the connection drops, the app won’t resend the request.<br>[Stream check](https://github.com/swonyu/noiee-mac/blob/ac83d0ffacf1465a34a49ec8dc823bdac2df67d3/README.md#test-streaming-offline) · [Stream handling in Node.js](https://github.com/swonyu/noiee-mac/blob/ac83d0ffacf1465a34a49ec8dc823bdac2df67d3/app/chat-runs.mjs#L795-L871) |
 | [Nulaya](https://github.com/swonyu/nulaya) | An abaya at SAR 210 with free delivery beats the same one at SAR 190 plus SAR 50 delivery.<br>[Price check](https://github.com/swonyu/nulaya/blob/781802b8b4cbe0f4b8eb0f6a38cc2a9712cfc066/README.md#compare-two-offers) · [Offer comparison in TypeScript](https://github.com/swonyu/nulaya/blob/781802b8b4cbe0f4b8eb0f6a38cc2a9712cfc066/packages/core/index.ts#L462-L503) |
@@ -60,7 +66,5 @@ Sharing monthly totals cut the median GraphQL read from **200.4 ms to 44.6 ms** 
 | [Salehman AI](https://github.com/swonyu/salehman-ai-desktop) | Turn off model access to block local requests. Turn it on and lookalike hosts still fail.<br>[Endpoint check](https://github.com/swonyu/salehman-ai-desktop/blob/75c68a896d083732c92c49527f117cee34a6ff63/README.md#check-model-endpoints-offline) · [URL rules in Swift](https://github.com/swonyu/salehman-ai-desktop/blob/75c68a896d083732c92c49527f117cee34a6ff63/Salehman%20AI/App/PublicAccess.swift#L14-L21) |
 
 **Does a 40-minute session imply a daily limit?** Sanad once cited the duration. With three candidates it first passed 36 of [64 museum and radio questions](https://github.com/swonyu/sanad-evidence-lab/blob/a190876a066c18affeb00bc1249f11e22f1c161a/docs/EXPERIMENTS.md#two-new-policy-collections). All 64 now pass on replay. [Try a different handbook](https://github.com/swonyu/sanad-evidence-lab/blob/a190876a066c18affeb00bc1249f11e22f1c161a/docs/EXPERIMENTS.md#what-color-is-the-ribbon).
-
-[Browse all 27 projects by example](https://github.com/swonyu/swonyu/blob/main/PROJECTS.md)
 
 Some repositories are standalone public editions.

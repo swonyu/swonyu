@@ -14,6 +14,20 @@ concurrency:
 
 # Keep each revision in sync with the run guide and source links in README.md.
 jobs:
+  portfolio:
+    name: Portfolio · Public project coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Poppler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+      - run: python3 checks/check-portfolio.py
+
   sla-review:
     name: SLA Review · Deadline changes in Riyadh
     runs-on: ubuntu-24.04
@@ -22,7 +36,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/sla-review
-          ref: 2bf6ce8eac8b424066d59655d0d49fe27c8c5b3d
+          ref: fe93446a81e83ba59120bf1213370319dfe86a07
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -31,6 +45,7 @@ jobs:
       - run: |
           npm ci
           npm run test:policy
+          npm run check:service
 
   career-finder:
     name: Career Finder · Two-tab edits
