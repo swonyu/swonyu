@@ -8,13 +8,15 @@ I build Arabic and English apps with React, TypeScript, Node.js and Swift.
 
 **[Try the live demo](https://swonyu.github.io/sla-review/)** · [Find the missing ticket](https://swonyu.github.io/sla-review/verify.html#incident) · [Sample client handover](https://github.com/swonyu/swonyu/blob/main/Client-Handover.md) · [See the test results](https://github.com/swonyu/sla-review/actions/workflows/verify.yml)
 
-Sample tickets in Arabic and English. No sign-in.
+Try the sample tickets in Arabic or English without signing in. The handover shows what to tell the client while July’s report is on hold and when it’s safe to replace it.
 
 [![June met the 90% target. The gauge shows 92.4% and the grid shows all 100 tickets with seven late and eight cancelled.](docs/sla-review.png)](https://swonyu.github.io/sla-review/)
 
-**[Merged in Taskdesk](https://github.com/taskdeskdev/taskdesk/pull/3048)** · I fixed blank rows in UTF-16 CSV and TSV previews. The preview now reads the byte order mark before detecting the delimiter and parsing the table. I checked 12 browser previews and verified that the downloads stayed byte for byte the same.
+## Open source
 
-### How SLA Review handles deadlines and missing tickets
+[Four of my changes merged in Dreamshift](https://github.com/swonyu/swonyu/blob/main/Open-source.md), formerly Taskdesk. One fixed a [stalled Mac sign-in](https://github.com/taskdeskdev/taskdesk/pull/3137). Another made [UTF-16 spreadsheets readable](https://github.com/taskdeskdev/taskdesk/pull/3048). [Reproduce both spreadsheet bugs](https://github.com/swonyu/swonyu/blob/main/Open-source.md#two-spreadsheet-bugs-you-can-reproduce) with an Arabic city name and a number containing a comma.
+
+## How SLA Review handles deadlines and missing tickets
 
 **One microsecond late.** The limit was 60 minutes. One ticket took `01:00:00.000001`. The browser lost that last digit and rejected the whole report. [See the JavaScript calculation](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/scripts/audit.mjs#L94-L100) · [Trace it through SQL, GraphQL and the export](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/tests/server/report-integrity.test.ts#L127-L166) · [Read the pull request](https://github.com/swonyu/sla-review/pull/9)
 
@@ -36,7 +38,7 @@ Sharing monthly totals cut the median GraphQL read from **200.4 ms to 44.6 ms** 
 
 ## More projects you can run
 
-[View results for all seven checks](https://github.com/swonyu/swonyu/actions/workflows/projects.yml). The guides and source links match the commits tested with sample data.
+[View the seven project checks and the spreadsheet replay](https://github.com/swonyu/swonyu/actions/workflows/projects.yml). The guides and source links match the commits tested with sample data.
 
 | Project | What to try |
 | --- | --- |
