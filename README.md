@@ -6,7 +6,7 @@ I build Arabic and English apps with React, TypeScript, Node.js and Swift.
 
 **Could a team cut its deadline from 60 to 55 minutes and still meet a 90% target?** In this example, the team hits **90.2%** if the new limit applies only to tickets opened from June 16. Apply it to every ticket closed in June and the result drops to **87.0%**.
 
-[**Change the deadline**](https://swonyu.github.io/sla-review/#policy/2026-06/90/55/exclude/2026-06-16) · [Open the 27-project portfolio (PDF)](https://github.com/swonyu/swonyu/blob/main/docs/Saleh-Alayed-Portfolio.pdf) · [Browse projects by example](https://github.com/swonyu/swonyu/blob/main/PROJECTS.md)
+[**Change the deadline**](https://swonyu.github.io/sla-review/#policy/2026-06/90/55/exclude/2026-06-16) · [Preview 27 projects](https://github.com/swonyu/swonyu/blob/main/docs/Saleh-Alayed-Portfolio.pdf) · [Download PDF](https://github.com/swonyu/swonyu/raw/refs/heads/main/docs/Saleh-Alayed-Portfolio.pdf) · [Browse by example](https://github.com/swonyu/swonyu/blob/main/PROJECTS.md)
 
 Try **54 minutes**. One more ticket misses the deadline and the rate falls to **89.1%**. You can inspect the changed tickets and download the proposal in Arabic and English. The [original June report](https://swonyu.github.io/sla-review/) stays at 92.4% after excluding eight cancellations. No sign-in required.
 
