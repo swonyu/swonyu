@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/career-finder
-          ref: 066e39e8073e01eae2d5f5f39f07ebc53bfb16e4
+          ref: 46d06ad0bdc87ff838d6dda422993cec9b94d054
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/sahilo
-          ref: 44ece8e6686f34cd287cd15ed7971402054e7c07
+          ref: bd84e1a43544b24f2b477631ff09e23b6ee379a6
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -61,7 +61,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/noiee-mac
-          ref: 3178fe367d13a017cd89ad507f8786495d103de8
+          ref: ac83d0ffacf1465a34a49ec8dc823bdac2df67d3
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -77,7 +77,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/nulaya
-          ref: e25acf4b5bb8cd7cae3f6291c712ebd16de555aa
+          ref: 781802b8b4cbe0f4b8eb0f6a38cc2a9712cfc066
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -93,13 +93,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/sanad-evidence-lab
-          ref: 4319e86acb6d8067cd648266fc3f96d34dea3eae
+          ref: 3044d4b5ec290d3fe858633f61156ecd88439c27
           persist-credentials: false
       - run: |
           python3 -m unittest discover -s tests -p 'test_compare.py'
           python3 -m unittest discover -s tests -p 'test_details.py'
           python3 -m unittest discover -s tests -p 'test_requirements.py'
           python3 -m unittest discover -s tests -p 'test_scenarios.py'
+          python3 -m unittest discover -s tests -p 'test_policy_transfer.py'
 
   stocksage:
     name: StockSage · Drawdown and recovery
@@ -109,7 +110,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/stocksage-research
-          ref: 5278cb91801fadf8aaff69a027a8f241c89d0dbf
+          ref: 9ebdcd50c0b90b0e9be74e87a5591b9d57f9ab1e
           persist-credentials: false
       - run: tools/check-drawdown.sh
 
@@ -121,6 +122,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/salehman-ai-desktop
-          ref: 9f6469f45eb4aa724b16f4f4cb5bb4fac13324d7
+          ref: 75c68a896d083732c92c49527f117cee34a6ff63
           persist-credentials: false
       - run: tools/check-endpoints.sh
