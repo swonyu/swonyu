@@ -64,7 +64,7 @@ async function control(render) {
   assert.deepEqual(await preview(render, 'csv', bytes), [['City', 'Count'], ['Riyadh', '11']]);
 }
 
-async function separator(before, after) {
+async function separator({documentPage: before}, {documentPage: after}) {
   const note = 'open,waiting,'.repeat(340) + '\nnext shift';
   const bytes = Buffer.from('id;comment\n18;"' + note + '"\n19;ok');
   const old = await preview(before, 'csv', bytes);
@@ -74,7 +74,7 @@ async function separator(before, after) {
   console.log('#2492   Old header in one cell. Fixed header in two cells, complete note and next row intact.');
 }
 
-async function encoding(before, after) {
+async function encoding({documentPage: before}, {documentPage: after}) {
   const expected = [['City', 'Value'], ['الرياض', '£1,200']];
   for (const kind of ['csv', 'tsv']) {
     const sep = kind === 'csv' ? ';' : '\t';
@@ -83,27 +83,62 @@ async function encoding(before, after) {
       const bytes = Buffer.from(text, 'utf16le');
       if (order === 'BE') bytes.swap16();
       const old = await preview(before, kind, bytes);
-      assert.match(old[0][0], /\u0000/);
+      assert(old[0][0].includes('\u0000'), 'Expected a NUL in the old header');
       assert.deepEqual(await preview(after, kind, bytes), expected);
       console.log('#3048  ', kind, 'UTF-16' + order, 'Old header contains NUL. Fixed Arabic city and amount match.');
     }
   }
 }
 
+async function limitNotes(render, kind, records) {
+  const html = await render(kind, 'limit.' + kind, Buffer.from(records), '');
+  const table = html.match(/<tbody>(.*?)<\/tbody>/s);
+  assert(table, 'No spreadsheet body in ' + kind + ' preview');
+  const rows = [...table[1].matchAll(/<tr><th>(\d+)<\/th>(.*?)<\/tr>/gs)];
+  assert.equal(rows.length, 3000, 'Expected exactly 3,000 visible rows');
+  for (const [index, [, number, cells]] of rows.entries()) {
+    assert.equal(Number(number), index + 1);
+    assert(cells.startsWith('<td>item</td><td>ok</td>'), 'Expected two populated cells on row ' + number);
+  }
+  return Array.from(html.matchAll(/<div class="note">(.*?)<\/div>/gs), match => match[1]);
+}
+
+async function quotedEmpty(before, after) {
+  const warning = ['Showing the first 3000 rows and 2 columns of 3001 × 2. Download the file for all of it.'];
+  for (const [kind, sep] of [['csv', ','], ['tsv', '\t']]) {
+    const record = 'item' + sep + 'ok\n';
+    const first = [['item', 'ok']];
+    const withEmpty = [...first, ['']];
+    assert.deepEqual(before.parseDelimited(record + '""', sep), first);
+    assert.deepEqual(after.parseDelimited(record + '""', sep), withEmpty);
+
+    const atLimit = record.repeat(3000);
+    for (const version of [before, after]) {
+      assert.deepEqual(version.parseDelimited(record, sep), first);
+      assert.deepEqual(version.parseDelimited(record + '""\n', sep), withEmpty);
+      assert.deepEqual(await limitNotes(version.documentPage, kind, atLimit), []);
+      assert.deepEqual(await limitNotes(version.documentPage, kind, atLimit + 'last'), warning);
+    }
+    assert.deepEqual(await limitNotes(before.documentPage, kind, atLimit + '""'), []);
+    assert.deepEqual(await limitNotes(after.documentPage, kind, atLimit + '""'), warning);
+    console.log('#4959  ', kind, 'Old parser drops the empty record and preview omits the warning. Both fixed.');
+  }
+}
+
 const temp = await mkdtemp(join(tmpdir(), 'taskdesk-preview-'));
 try {
-  for (const [id, compare] of [['2492', separator], ['3048', encoding]]) {
+  for (const [id, compare] of [['2492', separator], ['3048', encoding], ['4959', quotedEmpty]]) {
     const pair = pins[id];
     assert.equal(pair.length, 2);
     const modules = [];
     for (const pin of pair) modules.push(await stage(temp, pin));
-    const [{documentPage: before}, {documentPage: after}] = await Promise.all(modules.map(url => import(url)));
+    const [before, after] = await Promise.all(modules.map(url => import(url)));
     console.log('Parent', pair[0].commit, '→ merge', pair[1].commit);
-    await control(before);
-    await control(after);
+    await control(before.documentPage);
+    await control(after.documentPage);
     await compare(before, after);
   }
-  console.log('Reproduced five failures before the fixes. All five passed after. All four UTF-8 controls passed.');
+  console.log('Reproduced all three upstream bugs on their parents and verified each fix. UTF-8 controls passed on all six revisions.');
 } finally {
   await rm(temp, {recursive: true, force: true});
 }

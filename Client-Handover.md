@@ -1,8 +1,14 @@
-# July SLA handover / تسليم تقرير مستوى الخدمة لشهر يوليو
+# SLA decisions / قرارات مستوى الخدمة
 
-[Open the simulation / افتح المحاكاة](https://swonyu.github.io/sla-review/verify.html#incident) · [العربية](#العربية)
+[June deadline / مهلة يونيو](https://swonyu.github.io/sla-review/#policy/2026-06/90/55/exclude/2026-06-16) · [July incident / بلاغ يوليو](https://swonyu.github.io/sla-review/verify.html#incident) · [العربية](#العربية)
 
 ## English
+
+**Sample request, June 2026. Can the team move to 55 minutes without missing the target?**
+
+> Yes, if the shorter deadline applies only to tickets opened from midnight on June 16, Riyadh time. On the sample tickets, 83 of 92 finished on time. That’s 90.2% against a 90% target. Applying 55 minutes to the whole month would bring it down to 87.0%.
+>
+> I’d keep the agreed June figure at 92.4%. Before changing the rule, please confirm the start date and whether tickets already open should keep their original deadline.
 
 **Sample incident, July 2026.** The client asks to release the report now.
 
@@ -29,6 +35,12 @@
 <div dir="rtl" lang="ar">
 
 ## العربية
+
+**طلب تجريبي لشهر يونيو ٢٠٢٦. هل نقدر نقلّص المهلة إلى ٥٥ دقيقة ونحقق المستهدف؟**
+
+> نعم، إذا طبّقنا المهلة الجديدة على التذاكر التي فُتحت بدءًا من منتصف ليل ١٦ يونيو بتوقيت الرياض. في هذا المثال، حُلّت ٨٣ تذكرة من أصل ٩٢ ضمن المهلة. بذلك نحقق ٩٠٫٢٪ مقابل مستهدف ٩٠٪. أما تطبيق المهلة على الشهر كاملًا فيخفّض النسبة إلى ٨٧٫٠٪.
+>
+> أقترح إبقاء نتيجة يونيو وفق الاتفاقية الحالية عند ٩٢٫٤٪. قبل اعتماد التغيير، نرجو تأكيد تاريخ السريان وما إذا كانت التذاكر المفتوحة قبل ذلك التاريخ ستحتفظ بمهلها الأصلية.
 
 **بلاغ تجريبي لشهر يوليو ٢٠٢٦.** يطلب العميل نشر التقرير الآن.
 

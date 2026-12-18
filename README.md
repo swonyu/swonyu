@@ -4,19 +4,26 @@ I build Arabic and English apps with React, TypeScript, Node.js and Swift.
 
 ## [SLA Review](https://github.com/swonyu/sla-review)
 
-**Did we resolve 90% of tickets on time?** June’s report says 85%. I built SLA Review so a service team can check the agreement, exclude eight cancellations and see why June passes at **92.4%**. The [quarterly SQL query](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/src/server/quarters.ts#L2-L36) puts Q2 at **89.8%**.
+**Could a team cut its deadline from 60 to 55 minutes and still meet a 90% target?** In this example, the team hits **90.2%** if the new limit applies only to tickets opened from June 16. Apply it to every ticket closed in June and the result drops to **87.0%**.
 
-**[Try the live demo](https://swonyu.github.io/sla-review/)** · [Find the missing ticket](https://swonyu.github.io/sla-review/verify.html#incident) · [Sample client handover](https://github.com/swonyu/swonyu/blob/main/Client-Handover.md) · [See the test results](https://github.com/swonyu/sla-review/actions/workflows/verify.yml)
+[**Change the deadline**](https://swonyu.github.io/sla-review/#policy/2026-06/90/55/exclude/2026-06-16) · [Run the check](https://github.com/swonyu/sla-review/blob/2bf6ce8eac8b424066d59655d0d49fe27c8c5b3d/README.md#a-shorter-deadline-halfway-through-the-month) · [Client handover in English and Arabic](https://github.com/swonyu/swonyu/blob/main/Client-Handover.md) · [Test results](https://github.com/swonyu/sla-review/actions/workflows/verify.yml)
 
-Try the sample tickets in Arabic or English without signing in. The handover shows what to tell the client while July’s report is on hold and when it’s safe to replace it.
+Try **54 minutes**. One more ticket misses the deadline and the rate falls to **89.1%**. You can inspect the changed tickets and download the proposal in Arabic and English. The [original June report](https://swonyu.github.io/sla-review/) stays at 92.4% after excluding eight cancellations. No sign-in required.
 
 [![June met the 90% target. The gauge shows 92.4% and the grid shows all 100 tickets with seven late and eight cancelled.](docs/sla-review.png)](https://swonyu.github.io/sla-review/)
 
 ## Open source
 
-[Four of my changes merged in Dreamshift](https://github.com/swonyu/swonyu/blob/main/Open-source.md), formerly Taskdesk. One fixed a [stalled Mac sign-in](https://github.com/taskdeskdev/taskdesk/pull/3137). Another made [UTF-16 spreadsheets readable](https://github.com/taskdeskdev/taskdesk/pull/3048). [Reproduce both spreadsheet bugs](https://github.com/swonyu/swonyu/blob/main/Open-source.md#two-spreadsheet-bugs-you-can-reproduce) with an Arabic city name and a number containing a comma.
+[Five of my fixes merged in Dreamshift](https://github.com/swonyu/swonyu/blob/main/Open-source.md), formerly Taskdesk. The latest started with a [spreadsheet preview that looked complete](https://github.com/taskdeskdev/taskdesk/issues/4957). A final empty record disappeared along with the warning that the file exceeded 3,000 rows. [Read the fix](https://github.com/taskdeskdev/taskdesk/pull/4959) · [Reproduce three spreadsheet bugs](https://github.com/swonyu/swonyu/blob/main/Open-source.md#three-spreadsheet-bugs-you-can-reproduce) · [A bug I reported that another contributor fixed](https://github.com/swonyu/swonyu/blob/main/Open-source.md#a-bug-another-contributor-fixed)
 
 ## How SLA Review handles deadlines and missing tickets
+
+[React compares the two rules](https://github.com/swonyu/sla-review/blob/2bf6ce8eac8b424066d59655d0d49fe27c8c5b3d/src/client/PolicyResult.tsx) · [Local Node service runs the PostgreSQL calculation](https://github.com/swonyu/sla-review/blob/2bf6ce8eac8b424066d59655d0d49fe27c8c5b3d/src/server/proposal.ts) · [The browser checks the response](https://github.com/swonyu/sla-review/blob/2bf6ce8eac8b424066d59655d0d49fe27c8c5b3d/src/client/api.ts#L108-L130) · [Two outcomes change while the total stays the same](https://github.com/swonyu/sla-review/blob/2bf6ce8eac8b424066d59655d0d49fe27c8c5b3d/tests/server/proposal.test.ts)
+
+[Investigate July’s missing ticket](https://swonyu.github.io/sla-review/verify.html#incident). A one-ticket difference turns 88.9% into 90.0%. Restoring the row count alone can still leave the wrong ticket in the report.
+
+<details>
+<summary>More engineering examples · SQL, conflicting saves, recovery and performance</summary>
 
 **One microsecond late.** The limit was 60 minutes. One ticket took `01:00:00.000001`. The browser lost that last digit and rejected the whole report. [See the JavaScript calculation](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/scripts/audit.mjs#L94-L100) · [Trace it through SQL, GraphQL and the export](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/tests/server/report-integrity.test.ts#L127-L166) · [Read the pull request](https://github.com/swonyu/sla-review/pull/9)
 
@@ -24,7 +31,7 @@ Try the sample tickets in Arabic or English without signing in. The handover sho
 
 **[Compare July’s files](https://swonyu.github.io/sla-review/verify.html#source)** and choose **Omit midnight ticket**. The export falls from 90.0% to 88.9%. Choose **Download handover** in the July investigation for the bilingual summary. [Check both languages](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/tests/browser/incident.spec.ts#L44-L64) · [Check the Riyadh cutoff](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/tests/server/incident.test.ts#L15-L82) · [Try May’s deadline](https://swonyu.github.io/sla-review/#policy/2026-05) · [Test a one-millisecond change](https://swonyu.github.io/sla-review/verify.html)
 
-### What runs behind the report
+**What runs behind the report**
 
 [Run the Node.js service locally](https://github.com/swonyu/sla-review#run-the-full-app) for [GraphQL reads](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/src/server/api.ts#L108-L153) and [REST writes](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/src/server/api.ts#L72-L102). If the API says Q2 needs three more on-time closures, [the client rejects the report](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/src/client/reportValidation.ts#L107-L126).
 
@@ -36,9 +43,11 @@ Sharing monthly totals cut the median GraphQL read from **200.4 ms to 44.6 ms** 
 
 [Reproduce the benchmark](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/docs/performance.md#run-a-fresh-comparison) · [Measure saves](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/docs/review-writes.md#reproduce) · [Rehearse a restore](https://github.com/swonyu/sla-review#can-a-restore-lose-a-review)
 
+</details>
+
 ## More projects you can run
 
-[View the seven project checks and the spreadsheet replay](https://github.com/swonyu/swonyu/actions/workflows/projects.yml). The guides and source links match the commits tested with sample data.
+[View all eight project checks and the spreadsheet replay](https://github.com/swonyu/swonyu/actions/workflows/projects.yml). The guides and source links match the commits tested with sample data.
 
 | Project | What to try |
 | --- | --- |
