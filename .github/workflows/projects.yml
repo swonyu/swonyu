@@ -93,11 +93,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: swonyu/sanad-evidence-lab
-          ref: 59501cca1c4095be38ac89c2e383d3f5fd1776a6
+          ref: 43a8c814479c0be8fe5a095a550e3a691c868e93
           persist-credentials: false
       - run: |
           python3 -m unittest discover -s tests -p 'test_compare.py'
           python3 -m unittest discover -s tests -p 'test_details.py'
+          python3 -m unittest discover -s tests -p 'test_requirements.py'
 
   stocksage:
     name: StockSage · Drawdown and recovery
