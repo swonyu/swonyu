@@ -6,13 +6,17 @@ I build Arabic and English apps with React, TypeScript, Node.js and Swift.
 
 **Did we resolve 90% of tickets on time?** June’s report says 85%. I built SLA Review so a service team can check the agreement, exclude eight cancellations and see why June passes at **92.4%**. The [quarterly SQL query](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/src/server/quarters.ts#L2-L36) puts Q2 at **89.8%**.
 
-**[Try the live demo](https://swonyu.github.io/sla-review/)** · [Find the missing ticket](https://swonyu.github.io/sla-review/verify.html#incident) · [See the test results](https://github.com/swonyu/sla-review/actions/workflows/verify.yml)
+**[Try the live demo](https://swonyu.github.io/sla-review/)** · [Find the missing ticket](https://swonyu.github.io/sla-review/verify.html#incident) · [Sample client handover](https://github.com/swonyu/swonyu/blob/main/Client-Handover.md) · [See the test results](https://github.com/swonyu/sla-review/actions/workflows/verify.yml)
 
 Sample tickets in Arabic and English. No sign-in.
 
 [![June met the 90% target. The gauge shows 92.4% and the grid shows all 100 tickets with seven late and eight cancelled.](docs/sla-review.png)](https://swonyu.github.io/sla-review/)
 
-**One microsecond late.** The limit was 60 minutes. One ticket took `01:00:00.000001`. The browser lost that last digit and rejected the whole report. [See the calculation](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/scripts/audit.mjs#L94-L100) · [Trace it through SQL, GraphQL and the export](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/tests/server/report-integrity.test.ts#L127-L166) · [Read the pull request](https://github.com/swonyu/sla-review/pull/9)
+**[Merged in Taskdesk](https://github.com/taskdeskdev/taskdesk/pull/3048)** · I fixed blank rows in UTF-16 CSV and TSV previews. The preview now reads the byte order mark before detecting the delimiter and parsing the table. I checked 12 browser previews and verified that the downloads stayed byte for byte the same.
+
+### How SLA Review handles deadlines and missing tickets
+
+**One microsecond late.** The limit was 60 minutes. One ticket took `01:00:00.000001`. The browser lost that last digit and rejected the whole report. [See the JavaScript calculation](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/scripts/audit.mjs#L94-L100) · [Trace it through SQL, GraphQL and the export](https://github.com/swonyu/sla-review/blob/0849bc6df37646888f90cfadc9d5475c9686c1a6/tests/server/report-integrity.test.ts#L127-L166) · [Read the pull request](https://github.com/swonyu/sla-review/pull/9)
 
 **[One ticket or two?](https://swonyu.github.io/sla-review/#quarter/2026-Q2)** Q2 needed 116 on time out of 128. It had 115. Adding new tickets also raises the denominator, so it takes two on-time closures to reach 117 of 130.
 
